@@ -1,44 +1,63 @@
-import 'doc.dart';
+import 'package:bookly/Features/home/domain/entities/book_entity.dart';
 
-class BooksModel {
-  int? numFound;
-  int? start;
-  bool? numFoundExact;
-  String? documentationUrl;
-  String? q;
-  dynamic offset;
-  List<Doc>? docs;
+import 'access_info.dart';
+import 'sale_info.dart';
+import 'search_info.dart';
+import 'volume_info.dart';
+
+class BooksModel extends BookEntity {
+  final String? kind;
+  final String? id;
+  final String? etag;
+  final String? selfLink;
+  final VolumeInfo volumeInfo;
+  final SaleInfo? saleInfo;
+  final AccessInfo? accessInfo;
+  final SearchInfo? searchInfo;
 
   BooksModel({
-    this.numFound,
-    this.start,
-    this.numFoundExact,
-    this.documentationUrl,
-    this.q,
-    this.offset,
-    this.docs,
-  });
+    this.kind,
+    this.id,
+    this.etag,
+    this.selfLink,
+    required this.volumeInfo,
+    this.saleInfo,
+    this.accessInfo,
+    this.searchInfo,
+  }) : super(
+            bookId: id!,
+            image: volumeInfo.imageLinks?.thumbnail ?? '',
+            title: volumeInfo.title!,
+            authorName: volumeInfo.authors!.first,
+            price: 0.0,
+            rating: 0.0);
 
   factory BooksModel.fromJson(Map<String, dynamic> json) => BooksModel(
-        numFound: json['numFound'] as int?,
-        start: json['start'] as int?,
-        numFoundExact: json['numFoundExact'] as bool?,
-        documentationUrl: json['documentation_url'] as String?,
-        q: json['q'] as String?,
-        offset: json['offset'] as dynamic,
-        docs: (json['docs'] as List<dynamic>?)
-            ?.map((e) => Doc.fromJson(e as Map<String, dynamic>))
-            .toList(),
+        kind: json['kind'] as String?,
+        id: json['id'] as String?,
+        etag: json['etag'] as String?,
+        selfLink: json['selfLink'] as String?,
+        volumeInfo:
+            VolumeInfo.fromJson(json['volumeInfo'] as Map<String, dynamic>),
+        saleInfo: json['saleInfo'] == null
+            ? null
+            : SaleInfo.fromJson(json['saleInfo'] as Map<String, dynamic>),
+        accessInfo: json['accessInfo'] == null
+            ? null
+            : AccessInfo.fromJson(json['accessInfo'] as Map<String, dynamic>),
+        searchInfo: json['searchInfo'] == null
+            ? null
+            : SearchInfo.fromJson(json['searchInfo'] as Map<String, dynamic>),
       );
 
   Map<String, dynamic> toJson() => {
-        'numFound': numFound,
-        'start': start,
-        'numFoundExact': numFoundExact,
-        'num_found': numFound,
-        'documentation_url': documentationUrl,
-        'q': q,
-        'offset': offset,
-        'docs': docs?.map((e) => e.toJson()).toList(),
+        'kind': kind,
+        'id': id,
+        'etag': etag,
+        'selfLink': selfLink,
+        'volumeInfo': volumeInfo.toJson(),
+        'saleInfo': saleInfo?.toJson(),
+        'accessInfo': accessInfo?.toJson(),
+        'searchInfo': searchInfo?.toJson(),
       };
 }
