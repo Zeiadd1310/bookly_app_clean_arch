@@ -8,7 +8,6 @@ abstract class HomeRemoteDataSource {
 }
 
 class HomeRemoteDataSourceImpl extends HomeRemoteDataSource {
-  @override
   final ApiService apiService;
   HomeRemoteDataSourceImpl(this.apiService);
 
