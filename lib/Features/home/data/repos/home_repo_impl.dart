@@ -12,7 +12,8 @@ class HomeRepoImpl extends HomeRepo {
   HomeRepoImpl(
       {required this.homeLocalDataSource, required this.homeRemoteDataSource});
   @override
-  Future<Either<Failures, List<BookEntity>>> fetchFeaturedBooks() async {
+  Future<Either<Failures, List<BookEntity>>> fetchFeaturedBooks(
+      {int pageNumber = 0}) async {
     try {
       var books;
       books = homeLocalDataSource.fetchFeaturedBooks();
