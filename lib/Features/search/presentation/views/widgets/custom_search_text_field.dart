@@ -15,7 +15,7 @@ class CustomSearchTextField extends StatelessWidget {
           onPressed: () {},
           icon: const Opacity(
             opacity: .8,
-            child: Icon(
+            child: FaIcon(
               FontAwesomeIcons.magnifyingGlass,
               size: 22,
             ),
