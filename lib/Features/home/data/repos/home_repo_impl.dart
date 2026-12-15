@@ -14,13 +14,17 @@ class HomeRepoImpl extends HomeRepo {
   @override
   Future<Either<Failures, List<BookEntity>>> fetchFeaturedBooks(
       {int pageNumber = 0}) async {
+    List<BookEntity> books;
     try {
-      var books;
-      books = homeLocalDataSource.fetchFeaturedBooks();
+      books = homeLocalDataSource.fetchFeaturedBooks(
+        pageNumber: pageNumber,
+      );
       if (books.isNotEmpty) {
         return right(books);
       }
-      books = await homeRemoteDataSource.fetchFeaturedBooks();
+      books = await homeRemoteDataSource.fetchFeaturedBooks(
+        pageNumber: pageNumber,
+      );
       return right(books);
     } catch (e) {
       if (e is DioError) {
@@ -33,7 +37,7 @@ class HomeRepoImpl extends HomeRepo {
   @override
   Future<Either<Failures, List<BookEntity>>> fetchNewestBooks() async {
     try {
-      var books;
+      List<BookEntity> books;
       books = homeLocalDataSource.fetchNewestBooks();
       if (books.isNotEmpty) {
         return right(books);
