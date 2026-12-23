@@ -36,6 +36,23 @@ class SearchViewBody extends StatelessWidget {
   }
 }
 
+// class SearchResultListView extends StatelessWidget {
+//   const SearchResultListView({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return ListView.builder(
+//       padding: EdgeInsets.zero,
+//       itemCount: 10,
+//       itemBuilder: (context, index) {
+//         return const Padding(
+//           padding: EdgeInsets.symmetric(vertical: 10),
+//           child: BookListViewItem(),
+//         );
+//       },
+//     );
+//   }
+// }
 class SearchResultListView extends StatelessWidget {
   const SearchResultListView({super.key});
 
@@ -43,13 +60,8 @@ class SearchResultListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
       padding: EdgeInsets.zero,
-      itemCount: 10,
-      itemBuilder: (context, index) {
-        return const Padding(
-          padding: EdgeInsets.symmetric(vertical: 10),
-          child: BookListViewItem(),
-        );
-      },
+      itemCount: 0,
+      itemBuilder: (context, index) => const SizedBox.shrink(),
     );
   }
 }

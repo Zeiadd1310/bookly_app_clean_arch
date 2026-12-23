@@ -1,3 +1,4 @@
+import 'package:bookly/Features/home/domain/entities/book_entity.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../core/utils/styles.dart';
@@ -6,7 +7,9 @@ import 'books_action.dart';
 import 'custom_book_item.dart';
 
 class BookDetailsSection extends StatelessWidget {
-  const BookDetailsSection({super.key});
+  const BookDetailsSection({super.key, required this.book});
+
+  final BookEntity book;
 
   @override
   Widget build(BuildContext context) {
@@ -15,43 +18,33 @@ class BookDetailsSection extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: width * .2,
-          ),
-          child: const CustomBookImage(image: ''),
+          padding: EdgeInsets.symmetric(horizontal: width * .2),
+          child: CustomBookImage(image: book.image ?? ''),
         ),
-        const SizedBox(
-          height: 43,
-        ),
+        const SizedBox(height: 43),
         Text(
-          'The Jungle Book',
-          style: Styles.textStyle30.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          book.title,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: Styles.textStyle30.copyWith(fontWeight: FontWeight.bold),
         ),
-        const SizedBox(
-          height: 6,
-        ),
+        const SizedBox(height: 6),
         Opacity(
           opacity: .7,
           child: Text(
-            'Rudyard Kipling',
+            book.authorName ?? 'N/A',
+            textAlign: TextAlign.center,
             style: Styles.textStyle18.copyWith(
               fontStyle: FontStyle.italic,
               fontWeight: FontWeight.w500,
             ),
           ),
         ),
-        const SizedBox(
-          height: 18,
-        ),
-        const BookRating(
-          mainAxisAlignment: MainAxisAlignment.center,
-        ),
-        const SizedBox(
-          height: 37,
-        ),
-        const BooksAction(),
+        const SizedBox(height: 18),
+        const BookRating(mainAxisAlignment: MainAxisAlignment.center),
+        const SizedBox(height: 37),
+        BooksAction(book: book),
       ],
     );
   }
