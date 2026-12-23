@@ -25,10 +25,10 @@ class BooksModel extends BookEntity {
     this.accessInfo,
     this.searchInfo,
   }) : super(
-            bookId: id!,
-            image: volumeInfo.imageLinks?.thumbnail ?? '',
-            title: volumeInfo.title!,
-            authorName: volumeInfo.authors?.first ?? 'N/A',
+            bookId: id ?? '',
+            image: volumeInfo.imageLinks?.thumbnail,
+            title: volumeInfo.title ?? 'Untitled',
+            authorName: volumeInfo.authors?.firstOrNull ?? 'N/A',
             price: 0.0,
             rating: 0.0);
 

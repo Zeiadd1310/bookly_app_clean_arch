@@ -12,10 +12,17 @@ class CustomBookImage extends StatelessWidget {
       aspectRatio: 2.6 / 4,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
-        child: CachedNetworkImage(
-          imageUrl: image,
-          fit: BoxFit.fill,
-        ),
+        child: image.isEmpty
+            ? const ColoredBox(
+                color: Colors.black26,
+                child: Center(child: Icon(Icons.book, size: 48)),
+              )
+            : CachedNetworkImage(
+                imageUrl: image,
+                fit: BoxFit.fill,
+                errorWidget: (context, url, error) =>
+                    const Center(child: Icon(Icons.error)),
+              ),
       ),
     );
   }
